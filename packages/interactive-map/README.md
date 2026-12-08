@@ -1,4 +1,4 @@
-# @interactive-map/core
+# @sektorlabs/interactive-map
 
 Reusable interactive map component for React apps using Three.js via React Three Fiber.
 
@@ -7,12 +7,44 @@ Install the map package with its runtime rendering dependencies.
 After install, you can import `InteractiveMap` and pass typed config objects shown below.
 
 ```bash
-pnpm add @interactive-map/core three @react-three/fiber @react-three/drei
+pnpm add @sektorlabs/interactive-map react@~19.2.4 react-dom@~19.2.4 three@~0.182.0 @react-three/fiber@~9.5.0
 ```
 
 Peer dependencies:
-- `react` 18 or 19
-- `react-dom` 18 or 19
+- `react` and `react-dom`: `~19.2.4`
+- `three`: `~0.182.0`
+- `@react-three/fiber`: `~9.5.0`
+
+The initial release targets React 19.2 with Fiber 9. React 18 is not supported.
+This is an ESM-only browser/WebGL library with bundled TypeScript declarations.
+Three.js declaration types are included as a dependency.
+
+## Quick Start (Next.js or React)
+
+```tsx
+"use client";
+
+import { InteractiveMap, type MapLayer } from "@sektorlabs/interactive-map";
+
+const layers: MapLayer[] = [{ id: "base", src: "/maps/base.webp", zIndex: 0 }];
+
+export default function MapView() {
+  return <InteractiveMap layers={layers} height="500px" />;
+}
+```
+
+Place the image in your app's `public/maps/base.webp`, or supply a reachable asset URL.
+Images, masks, and sprite sheets belong to the consuming app and are not included
+in this package. Cross-origin textures require appropriate CORS headers. Give the
+container a nonzero height. A browser with WebGL support is required for rendering.
+
+The compiled entry includes `"use client"`; Next.js does not need
+`transpilePackages` for this library. Keep callbacks and interactive configuration
+inside a client component. Type-only imports may be used in server code.
+
+## License
+
+MIT — Copyright (c) 2026 SektorLabs. See [LICENSE](./LICENSE).
 
 ## What It Supports
 This gives a quick capability snapshot before diving into the API reference.  
@@ -532,7 +564,7 @@ Shows what runtime components and TypeScript types are publicly available.
 Import from here when building map configs, extending effects, or typing your app integration.
 
 ```ts
-export { InteractiveMap } from "@interactive-map/core";
+export { InteractiveMap } from "@sektorlabs/interactive-map";
 export type {
   BounceAnimation,
   CarouselAnimation,
@@ -562,5 +594,5 @@ export type {
   SpriteEffectConfig,
   WobbleAnimation,
   ZoomConfig,
-} from "@interactive-map/core";
+} from "@sektorlabs/interactive-map";
 ```

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { InteractiveMap, type MapMarker } from "@interactive-map/core";
+import { InteractiveMap, type MapMarker } from "@sektorlabs/interactive-map";
 import { mapRegistry } from "../maps";
 
 const MOBILE_MEDIA_QUERY = "(max-width: 900px), (pointer: coarse)";

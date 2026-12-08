@@ -6,7 +6,7 @@ import type {
   ParallaxConfig,
   PanConfig,
   LoadingStyleConfig,
-} from "@interactive-map/core";
+} from "@sektorlabs/interactive-map";
 
 export interface MapBuildContext {
   isMobile: boolean;

@@ -3,6 +3,10 @@
   "private": true,
   "packageManager": "pnpm@9.15.4",
   "scripts": {
-    "dev": "pnpm --filter demo dev"
+    "dev": "pnpm build:lib && pnpm --parallel --filter @sektorlabs/interactive-map --filter demo dev",
+    "build:lib": "pnpm --filter @sektorlabs/interactive-map build",
+    "build": "pnpm build:lib && pnpm --filter demo build",
+    "typecheck": "pnpm --filter @sektorlabs/interactive-map typecheck",
+    "check:package": "pnpm build:lib && node scripts/check-package.mjs"
   }
 }

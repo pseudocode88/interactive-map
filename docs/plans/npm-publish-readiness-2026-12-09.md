@@ -3,7 +3,7 @@ Name: Npm Publish Readiness
 Type: Enhancement
 Created On: 2026-12-09
 Modified On: 2026-12-09
-Status: Planned
+Status: Implemented; release gates pending
 Branch: codex/enhancement-npm-publish-readiness
 ---
 
@@ -139,19 +139,50 @@ File: `packages/interactive-map/package.json`.
 
 # Acceptance Criteria
 
-- [ ] Package name is consistent across library, demo, and documentation.
-- [ ] Root and demo remain private; only the library is publishable.
-- [ ] A clean build produces usable ESM and complete TypeScript declarations.
-- [ ] Published entry points resolve to `dist`, with Next.js client boundaries intact.
-- [ ] Runtime dependencies remain external with tested, explicit version ranges.
+- [x] Package name is consistent across library, demo, and documentation.
+- [x] Root and demo remain private; only the library is publishable.
+- [x] A clean build produces usable ESM and complete TypeScript declarations.
+- [x] Published entry points resolve to `dist`, with Next.js client boundaries intact.
+- [x] Runtime dependencies remain external with tested, explicit version ranges.
 - [ ] License, initial version, and scope ownership are confirmed before release.
-- [ ] The tarball contains only intended distributable files and documentation.
-- [ ] Packed-package consumers typecheck and build in Next.js and Vite.
-- [ ] Advertised React compatibility combinations pass verification.
-- [ ] Browser smoke check confirms core map interactions work.
-- [ ] Release steps are documented; this preparation does not publish to npm.
+- [x] The tarball contains only intended distributable files and documentation.
+- [x] Packed-package consumers typecheck and build in Next.js and Vite.
+- [x] Advertised React compatibility combinations pass verification.
+- [x] Browser smoke check confirms core map interactions work.
+- [x] Release steps are documented; this preparation does not publish to npm.
 
 # Log
 
 - **2026-12-09:** Created publish-readiness plan after inspecting the workspace,
   library entry point, package metadata, TypeScript configuration, and demo setup.
+
+## Implementation Results (2026-12-09)
+
+- Added tsup 8.5.1 ESM/declaration build, explicit exports, embedded source map,
+  public publish configuration, and prepublish typecheck/build hook.
+- Added MIT license with SektorLabs as copyright holder, as authorized by owner.
+- Preserved version 1.0.0; final version approval and npm scope permissions remain
+  release-time checks. Registry lookup returned E404, which does not prove scope access.
+- Removed unused Drei after inspecting all library imports. Peers are limited to
+  React/React DOM ~19.2.4, Three.js ~0.182.0, and Fiber ~9.5.0. Development versions
+  are pinned to the tested baseline. React 18 is no longer advertised.
+- Kept @types/three as a package dependency because generated declarations expose
+  Three.js types. Left sideEffects unspecified to avoid an unneeded optimization promise.
+- Updated demo imports, removed transpilePackages, and added build/watch workflow.
+- Added `pnpm check:package` for manifest, client directive, externals, embedded
+  sources, and the exact six-file tarball allowlist.
+- Verified frozen-lockfile install, library typecheck, demo production build,
+  prepublish hook, package checks, and real tarball creation (~102 KB compressed).
+- Installed the final tarball outside the workspace, with a single deduplicated
+  React runtime and no Drei. Strict declaration checks passed under TypeScript
+  5.9.3 with both bundler and NodeNext resolution and skipLibCheck disabled.
+- Isolated Vite 6.1.0 and Next.js 16.1.6 production builds passed. Vite emitted
+  expected client-directive and large-bundle warnings; Next.js required its normal
+  skipLibCheck setting for framework-internal declarations, while standalone
+  library declaration checks remained strict.
+- Headless Chrome rendered an app-owned texture and marker, fired the marker
+  callback, increased map zoom from ~1.575 to ~2.999, and changed camera position
+  during drag. No page errors were reported.
+- Next.js production browser hydration and marker callback also passed with no
+  page errors, using the tarball and a server page importing the client entry.
+- No npm publish was performed. Release instructions are in `docs/publishing.md`.

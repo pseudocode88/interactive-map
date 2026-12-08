@@ -1,25 +1,62 @@
 {
-  "name": "@interactive-map/core",
+  "name": "@sektorlabs/interactive-map",
   "version": "1.0.0",
-  "private": true,
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "peerDependencies": {
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
+    "react": "~19.2.4",
+    "react-dom": "~19.2.4",
+    "three": "~0.182.0",
+    "@react-three/fiber": "~9.5.0"
   },
   "dependencies": {
-    "@react-three/drei": "latest",
-    "@react-three/fiber": "latest",
-    "three": "latest"
+    "@types/three": "~0.182.0"
   },
   "devDependencies": {
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "@types/three": "latest",
-    "typescript": "latest"
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "tsup": "8.5.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "three": "0.182.0",
+    "@react-three/fiber": "9.5.0"
   },
   "scripts": {
-    "tsc": "tsc"
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "tsc": "tsc",
+    "prepublishOnly": "pnpm typecheck && pnpm build"
+  },
+  "description": "Layered interactive maps for React using Three.js and React Three Fiber.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pseudocode88/interactive-map.git",
+    "directory": "packages/interactive-map"
+  },
+  "homepage": "https://github.com/pseudocode88/interactive-map#readme",
+  "bugs": {
+    "url": "https://github.com/pseudocode88/interactive-map/issues"
+  },
+  "keywords": [
+    "react",
+    "three",
+    "interactive-map",
+    "react-three-fiber"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

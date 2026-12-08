@@ -6,7 +6,7 @@ import type {
   PinnedSpriteConfig,
   ShaderEffectConfig,
   SpriteEffectConfig,
-} from "@interactive-map/core";
+} from "@sektorlabs/interactive-map";
 import type { BuiltMapConfig, DemoMapDefinition } from "./types";
 
 const VIGNETTE_FRAGMENT_SHADER = `
