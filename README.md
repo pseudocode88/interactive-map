@@ -17,9 +17,13 @@ pnpm dev
 `pnpm dev` builds the library, then runs its build watcher and the demo together.
 The demo consumes compiled `dist` exports, matching published consumers.
 
+Run the full verification sequence from the workspace root before publishing:
+
 ```bash
+pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm build
+pnpm check:package
 ```
 
 `pnpm build` builds the library before the demo. Do not run the demo build against
